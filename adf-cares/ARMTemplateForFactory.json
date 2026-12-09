@@ -101,6 +101,7 @@
 								"value": "@activity('read source table list').output.value",
 								"type": "Expression"
 							},
+							"isSequential": false,
 							"activities": [
 								{
 									"name": "ingest from source to silver",
@@ -152,7 +153,7 @@
 											{
 												"type": "Query",
 												"text": {
-													"value": "INSERT into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) VALUES('@{pipeline().parameters.adf_run_id}',@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',SYSUTCDATETIME())",
+													"value": "INSERT into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) VALUES('@{pipeline().RunId}',@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',SYSUTCDATETIME())",
 													"type": "Expression"
 												}
 											}
@@ -459,7 +460,7 @@
 								{
 									"type": "Query",
 									"text": {
-										"value": "update ctrl.audit_log\nSET status='SUCCESS', end_time=SYSUTCDATETIME(), records_written=@{activity('bronze-silver').output.runOutput}\nWHERE adf_run_id='@{pipeline().parameters.adf_run_id}' and table_id=@{pipeline().parameters.table_id}",
+										"value": "update ctrl.audit_log\nSET status='SUCCESS', end_time=SYSUTCDATETIME(), records_written=@{activity('bronze-silver').output.runOutput}\nWHERE adf_run_id='@{pipeline().RunId}' and table_id=@{pipeline().parameters.table_id}",
 										"type": "Expression"
 									}
 								}
