@@ -758,7 +758,6 @@
 								"value": "@activity('read source table list').output.value",
 								"type": "Expression"
 							},
-							"isSequential": false,
 							"activities": [
 								{
 									"name": "ingest from source to silver",
