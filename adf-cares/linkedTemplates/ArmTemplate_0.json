@@ -611,8 +611,7 @@
 						"defaultValue": "1"
 					},
 					"adf_run_id": {
-						"type": "string",
-						"defaultValue": "a3"
+						"type": "string"
 					}
 				},
 				"variables": {
@@ -866,8 +865,7 @@
 						"defaultValue": "neon_postgres"
 					},
 					"adf_run_id": {
-						"type": "string",
-						"defaultValue": "a3"
+						"type": "string"
 					}
 				},
 				"variables": {
