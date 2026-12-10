@@ -9,7 +9,7 @@
 			"folder_name": {
 				"type": "string"
 			},
-			"file_name": {
+			"container": {
 				"type": "string"
 			}
 		},
@@ -22,7 +22,10 @@
 					"value": "@dataset().folder_name",
 					"type": "Expression"
 				},
-				"fileSystem": "source"
+				"fileSystem": {
+					"value": "@dataset().container",
+					"type": "Expression"
+				}
 			}
 		}
 	}
