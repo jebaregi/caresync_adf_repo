@@ -138,11 +138,6 @@
 							"typeProperties": {
 								"scripts": [
 									{
-										"parameters": [
-											{
-												"value": ""
-											}
-										],
 										"type": "Query",
 										"text": {
 											"value": "update ctrl.audit_log\nSET status='FAILED', end_time=SYSUTCDATETIME()\nWHERE adf_run_id='@{pipeline().RunId}' and table_id=@{item().table_id}\n\n",
